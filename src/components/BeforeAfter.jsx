@@ -12,7 +12,7 @@ export default function BeforeAfter() {
           id="antes-depois-title"
           eyebrow="Antes e depois"
           title="O mesmo conteúdo. Outro nível."
-          intro="Slides de treinamento de NR redesenhados com a identidade visual de empresas de segurança do trabalho. O conteúdo técnico é o mesmo; muda a forma de ensinar."
+          intro="Slides de treinamento de NR redesenhados com a identidade visual de cada empresa de segurança do trabalho. O conteúdo técnico é o mesmo; muda a forma de ensinar."
         />
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

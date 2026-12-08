@@ -17,6 +17,9 @@ import nr11 from '../assets/antes-depois/nr11-movimentacao-de-cargas.webp'
  *
  *  COMPARISONS : imagens que já mostram o ANTES e o DEPOIS juntos (formato retrato 1080 × 1350).
  *  SLIDES      : slides redesenhados avulsos (formato 16:9).
+ *
+ * Privacidade: não use o nome de clientes nos textos e borre logos e nomes nas imagens
+ * antes de adicionar a imagem (qualquer editor de imagem serve).
  */
 export const COMPARISONS = [
   {
@@ -24,7 +27,7 @@ export const COMPARISONS = [
     image: nr35,
     tag: 'NR-35',
     title: 'Trabalho em altura',
-    company: 'Prover · Engenharia e Segurança do Trabalho',
+    company: 'Empresa de engenharia e segurança do trabalho',
     summary: 'Lista de tópicos virou um checklist de liberação: se um item não estiver ok, a atividade não começa.',
   },
   {
@@ -32,7 +35,7 @@ export const COMPARISONS = [
     image: nr33,
     tag: 'NR-33',
     title: 'Espaço confinado no agro',
-    company: 'SST Gestão Ocupacional',
+    company: 'Assessoria em SST para o agronegócio',
     summary: 'Os mesmos 8 tópicos organizados em 5 passos obrigatórios, com os papéis de cada pessoa na entrada.',
   },
   {
@@ -40,7 +43,7 @@ export const COMPARISONS = [
     image: nr1,
     tag: 'NR-1',
     title: 'Riscos psicossociais',
-    company: 'Qualité MT · Medicina e Segurança do Trabalho',
+    company: 'Clínica de medicina e segurança do trabalho',
     summary: 'Fatores de risco em cartões, sinais de alerta em destaque e os 4 passos do PGR em sequência.',
   },
   {
@@ -48,7 +51,7 @@ export const COMPARISONS = [
     image: xabcde,
     tag: 'Primeiros socorros',
     title: 'Avaliação primária XABCDE',
-    company: 'Chaos Control · Treinamento de decisão',
+    company: 'Centro de treinamento em atendimento a emergências',
     summary: 'Cada letra do protocolo ganhou um bloco próprio, fácil de memorizar e de explicar em sala.',
   },
   {
@@ -56,7 +59,7 @@ export const COMPARISONS = [
     image: relatorio,
     tag: 'Qualidade',
     title: 'Relatório técnico',
-    company: 'WIEM Group · Treinamentos',
+    company: 'Empresa de treinamentos em qualidade',
     summary: 'Os 6 elementos de um bom relatório numerados, lado a lado com os erros do relatório comum.',
   },
 ]
@@ -65,19 +68,19 @@ export const SLIDES = [
   {
     id: 'nr35-capa',
     image: nr35Capa,
-    alt: 'Capa de treinamento de NR-35 redesenhada com a identidade da Luz Treinamentos',
-    caption: 'NR-35 · Capa · Luz Treinamentos',
+    alt: 'Capa de treinamento de NR-35 redesenhada com a identidade de uma empresa de treinamentos',
+    caption: 'NR-35 · Capa de treinamento',
   },
   {
     id: 'nr35-conteudo',
     image: nr35Conteudo,
     alt: 'Slide de NR-35 com os 3 requisitos e o diagrama da zona livre de queda',
-    caption: 'NR-35 · Zona livre de queda · Luz Treinamentos',
+    caption: 'NR-35 · Zona livre de queda',
   },
   {
     id: 'nr11',
     image: nr11,
     alt: 'Slide de NR-11 com os 4 pilares da movimentação segura de cargas',
-    caption: 'NR-11 · Movimentação de cargas · CN Segurança do Trabalho',
+    caption: 'NR-11 · Movimentação de cargas',
   },
 ]
