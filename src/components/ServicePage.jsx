@@ -5,6 +5,7 @@ import { Dashboard, DemoFlow, DemoKPI, DemoLanding, Laptop, SlideFrame } from '.
 import { IconArrow, IconArrowUpRight, IconCheck, IconWhatsApp } from './icons'
 import ParticleField from './ParticleField'
 import Contact from './Contact'
+import BeforeAfter from './BeforeAfter'
 
 function HeroVisual({ type }) {
   if (type === 'dashboard') return <Dashboard title="Painel de indicadores"><DemoKPI /></Dashboard>
@@ -135,6 +136,9 @@ export default function ServicePage({ service: s, others }) {
           </ol>
         </Container>
       </section>
+
+      {/* Antes e depois (só nas páginas que ativam) */}
+      {s.beforeAfter && <BeforeAfter />}
 
       {/* Exemplos */}
       {projects.length > 0 && (

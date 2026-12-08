@@ -244,13 +244,14 @@ export const SERVICES = [
         ['Redesign de slides', 'Reorganizamos e modernizamos apresentações que você já tem.'],
       ],
     },
-    types: ['Apresentações corporativas', 'Apresentações comerciais e propostas', 'Apresentações institucionais', 'Pitch decks', 'Treinamentos e integração'],
+    types: ['Apresentações corporativas', 'Apresentações comerciais e propostas', 'Apresentações institucionais', 'Pitch decks', 'Treinamentos e integração', 'Slides de treinamento de NR (segurança do trabalho)'],
     steps: [
       ['Briefing', 'Entendemos o objetivo, o público e o que a apresentação precisa provocar.'],
       ['Roteiro', 'Organizamos o conteúdo em uma sequência clara antes do design.'],
       ['Design', 'Criamos os slides com a sua identidade visual, gráficos e imagens.'],
       ['Ajustes e entrega', 'Revisamos com você e entregamos nos formatos combinados.'],
     ],
+    beforeAfter: true,
     projects: ['pesv', 'nr11'],
     faq: [
       ['Quanto custa uma apresentação?', 'Depende do número de slides, do conteúdo pronto e dos gráficos necessários. Enviamos um orçamento fechado depois de entender o projeto.'],
