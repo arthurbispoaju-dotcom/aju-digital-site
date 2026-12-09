@@ -18,7 +18,10 @@ O build para com um aviso se o domínio não estiver definido.
 O `npm run build` faz três coisas além do build normal:
 
 - **Pré-renderiza** o site: o `dist/index.html` já sai com todos os textos, então o Google lê o conteúdo sem precisar rodar JavaScript.
-- Gera `dist/robots.txt` e `dist/sitemap.xml` com o seu domínio.
+- Gera `dist/robots.txt` (liberando também os robôs de IA: ChatGPT, Claude, Perplexity, Gemini, Bing), `dist/sitemap.xml` e `dist/llms.txt` com o seu domínio.
+- Gera dados estruturados FAQPage a partir das perguntas frequentes (página inicial em `src/data/content.js` → `HOME_FAQ`; serviços em `src/data/services.js`).
+
+No Cloudflare, deixe **desligados** "Block AI bots" e "Managed robots.txt" (Security → Bots), senão eles sobrepõem o robots.txt e bloqueiam os assistentes de IA.
 - Preenche o link canônico, a imagem de compartilhamento (WhatsApp/LinkedIn) e os dados da empresa (schema.org) com o endereço completo.
 
 O código fica em `src/entry-server.jsx` e `scripts/prerender.js`.
