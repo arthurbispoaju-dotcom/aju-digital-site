@@ -11,6 +11,8 @@ import { IconAutomation, IconBrowser, IconCode, IconSlides } from '../components
  *  metaDesc    : descrição que aparece no Google (até ~155 caracteres)
  *  formService : opção já marcada no formulário de contato desta página
  *  projects    : ids de src/data/projects.js exibidos como exemplos
+ *  priceFrom   : preço inicial em reais (opcional), vai para o schema.org e o /llms.txt
+ *  deliveryDays: prazo típico em dias (opcional)
  *  visual      : ilustração do topo: 'site' | 'dashboard' | 'automacao' | 'software' | 'slides'
  */
 export const SERVICES = [
@@ -27,6 +29,8 @@ export const SERVICES = [
     lead:
       'Sites rápidos, bonitos no celular e preparados para o Google, feitos para apresentar sua empresa com clareza e transformar visitas em conversas no WhatsApp.',
     formService: 'Criação de sites',
+    priceFrom: 1000, // R$, usado no schema.org e no /llms.txt (apague para não exibir)
+    deliveryDays: 7,
     whatsapp: 'Olá, AJU Digital! Vim pela página de criação de sites e quero um orçamento.',
     pains: {
       title: 'Seu site deveria trabalhar por você.',
@@ -56,8 +60,8 @@ export const SERVICES = [
     ],
     projects: ['mh-producoes', 'conceito-landing'],
     faq: [
-      ['Quanto custa um site?', 'Depende do número de páginas, dos recursos e do conteúdo. Depois de uma conversa rápida enviamos um orçamento fechado, sem compromisso.'],
-      ['Em quanto tempo o site fica pronto?', 'O prazo é definido no planejamento, de acordo com o tamanho do projeto, e informado antes de começarmos.'],
+      ['Quanto custa um site?', 'Os sites da AJU Digital custam a partir de R$ 1.000. O valor final depende do número de páginas, dos recursos e do conteúdo. Depois de uma conversa rápida enviamos um orçamento fechado, sem compromisso.'],
+      ['Em quanto tempo o site fica pronto?', 'Um site fica pronto em até 7 dias depois que recebemos o conteúdo (textos, fotos e logotipo). Projetos maiores podem levar mais tempo, e o prazo é confirmado no orçamento antes de começarmos.'],
       ['O site vai aparecer no Google?', 'Sim. Entregamos o site com a base técnica de SEO pronta e cadastrado no Google Search Console. A posição nas buscas também depende de conteúdo, concorrência e tempo.'],
       ['Preciso já ter domínio e hospedagem?', 'Não. Ajudamos a registrar o domínio (.com.br) e configuramos a hospedagem. Se você já tiver, usamos o que existe.'],
       ['Consigo atualizar o site depois?', 'Sim. Combinamos a forma mais prática para você: ajustes por nossa conta ou áreas que você mesmo edita.'],

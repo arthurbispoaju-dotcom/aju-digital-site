@@ -110,6 +110,17 @@ for (const s of SERVICES) {
           url,
           areaServed: [{ '@type': 'City', name: 'Aracaju' }, { '@type': 'Country', name: 'Brasil' }],
           provider: { '@type': 'ProfessionalService', '@id': ORG_ID, name: 'AJU Digital', url: `${siteUrl}/` },
+          ...(s.priceFrom && {
+            offers: {
+              '@type': 'Offer',
+              url,
+              priceCurrency: 'BRL',
+              priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceFrom, priceCurrency: 'BRL' },
+              ...(s.deliveryDays && {
+                deliveryLeadTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: s.deliveryDays, unitCode: 'DAY' },
+              }),
+            },
+          }),
         },
         faqPage(s.faq),
         {
@@ -158,7 +169,10 @@ const llms = `# AJU Digital
 
 ## Serviços
 
-${SERVICES.map((s) => `- [${s.metaTitle.replace(' · AJU Digital', '')}](${siteUrl}${s.path}): ${s.metaDesc}`).join('\n')}
+${SERVICES.map((s) => {
+  const extra = [s.priceFrom && `a partir de R$ ${s.priceFrom.toLocaleString('pt-BR')}`, s.deliveryDays && `pronto em até ${s.deliveryDays} dias`].filter(Boolean).join(', ')
+  return `- [${s.metaTitle.replace(' · AJU Digital', '')}](${siteUrl}${s.path}): ${s.metaDesc}${extra ? ` Preço e prazo: ${extra}.` : ''}`
+}).join('\n')}
 
 ## Projetos entregues
 
