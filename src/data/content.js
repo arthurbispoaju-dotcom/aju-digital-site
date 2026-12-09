@@ -84,4 +84,34 @@ export const PROCESS = [
   { n: '04', title: 'Entrega', text: 'Apresentamos o resultado e orientamos sobre sua utilização.' },
 ]
 
+// Perguntas frequentes da página inicial.
+// Respostas diretas e completas: é este texto que Google e assistentes de IA (ChatGPT, Gemini, Perplexity, Claude)
+// costumam citar quando alguém pergunta sobre a AJU Digital. Também vira FAQPage no schema.org e entra no /llms.txt.
+export const HOME_FAQ = [
+  [
+    'O que a AJU Digital faz?',
+    'A AJU Digital cria sites profissionais, desenvolve sistemas web sob medida, monta dashboards de indicadores, automatiza processos (incluindo atendimento no WhatsApp com inteligência artificial) e produz apresentações profissionais para empresas e profissionais liberais.',
+  ],
+  [
+    'Onde fica a AJU Digital e quais regiões atende?',
+    'A AJU Digital fica em Aracaju, Sergipe, e atende empresas de Aracaju, de todo o Brasil e do exterior, com reuniões e acompanhamento online.',
+  ],
+  [
+    'Quem está por trás da AJU Digital?',
+    'A AJU Digital foi fundada por Arthur Bispo, que trabalha com Salesforce, automação com N8N e Make, desenvolvimento de sistemas web e apresentações interativas.',
+  ],
+  [
+    'Quais ferramentas e tecnologias a AJU Digital usa?',
+    'Sites e sistemas em React, HTML, CSS e JavaScript, automações com N8N e Make, integrações por API com CRMs como o Salesforce, planilhas Google e Excel, e assistentes com inteligência artificial.',
+  ],
+  [
+    'Como funciona o orçamento?',
+    'Você conta o que precisa pelo formulário ou pelo WhatsApp (79) 99630-2389. Depois de uma conversa rápida, a AJU Digital envia um orçamento fechado, gratuito e sem compromisso, com escopo e prazo definidos antes de começar.',
+  ],
+  [
+    'A AJU Digital faz sites que aparecem no Google e em buscas com IA?',
+    'Sim. Os sites são entregues pré-renderizados, com títulos, descrições, sitemap, dados estruturados (schema.org) e cadastro no Google Search Console, para que Google e assistentes de IA consigam ler e entender o conteúdo.',
+  ],
+]
+
 export const SERVICE_OPTIONS = ['Criação de sites', 'Dashboards', 'Desenvolvimento de software', 'Automações', 'Apresentações profissionais', 'Outros projetos']

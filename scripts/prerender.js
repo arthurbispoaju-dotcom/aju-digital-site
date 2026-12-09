@@ -1,7 +1,7 @@
 // Roda depois do `vite build` (veja "build" no package.json).
 // 1. Gera o HTML completo de cada página (início, páginas de serviço e 404), para o Google ler sem JavaScript.
 // 2. Ajusta título, descrição, link canônico e dados estruturados de cada página.
-// 3. Gera dist/robots.txt e dist/sitemap.xml com o seu domínio.
+// 3. Gera dist/robots.txt (liberando também os robôs de IA), dist/sitemap.xml e dist/llms.txt com o seu domínio.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -17,7 +17,7 @@ if (!/^https?:\/\/[^/]+$/.test(siteUrl) || siteUrl.includes('SEU-DOMINIO')) {
   process.exit(1)
 }
 
-const { render, ROUTES, SERVICES } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href)
+const { render, ROUTES, SERVICES, HOME_FAQ, PROJECTS, CONTACT } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href)
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 if (!template.includes('<div id="root"><!--app-html--></div>')) throw new Error('Marcador <!--app-html--> não encontrado no index.html')
@@ -64,8 +64,32 @@ function write(route, html) {
   fs.writeFileSync(file, html)
 }
 
+const ORG_ID = `${siteUrl}/#empresa`
+const faqPage = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+})
+
 // Início
-write('/', page({ route: '/' }))
+write(
+  '/',
+  page({
+    route: '/',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#site`,
+        url: `${siteUrl}/`,
+        name: 'AJU Digital',
+        inLanguage: 'pt-BR',
+        publisher: { '@id': ORG_ID },
+      },
+      faqPage(HOME_FAQ),
+    ],
+  }),
+)
 
 // Páginas de serviço
 for (const s of SERVICES) {
@@ -85,13 +109,20 @@ for (const s of SERVICES) {
           description: s.metaDesc,
           url,
           areaServed: [{ '@type': 'City', name: 'Aracaju' }, { '@type': 'Country', name: 'Brasil' }],
-          provider: { '@type': 'ProfessionalService', name: 'AJU Digital', url: `${siteUrl}/` },
+          provider: { '@type': 'ProfessionalService', '@id': ORG_ID, name: 'AJU Digital', url: `${siteUrl}/` },
+          ...(s.priceFrom && {
+            offers: {
+              '@type': 'Offer',
+              url,
+              priceCurrency: 'BRL',
+              priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceFrom, priceCurrency: 'BRL' },
+              ...(s.deliveryDays && {
+                deliveryLeadTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: s.deliveryDays, unitCode: 'DAY' },
+              }),
+            },
+          }),
         },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-        },
+        faqPage(s.faq),
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -111,7 +142,47 @@ fs.writeFileSync(
   page({ route: '/404/', title: 'Página não encontrada · AJU Digital', description: 'Página não encontrada.', noindex: true }),
 )
 
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
+// robots.txt: libera todos e cita nominalmente os robôs de busca com IA.
+// Atenção: se no Cloudflare estiver ligado "Block AI bots" ou "Managed robots.txt", ele sobrepõe este arquivo.
+const AI_BOTS = [
+  'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', // OpenAI (ChatGPT)
+  'Claude-SearchBot', 'Claude-User', 'ClaudeBot', // Anthropic (Claude)
+  'PerplexityBot', 'Perplexity-User', // Perplexity
+  'Google-Extended', // Google (Gemini)
+  'Bingbot', // Microsoft (Bing e Copilot; o ChatGPT também usa o índice do Bing)
+  'Applebot-Extended', // Apple
+]
+fs.writeFileSync(
+  path.join(dist, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\n# Assistentes e buscadores com IA\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join('\n\n')}\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+)
+
+// llms.txt: resumo do site em Markdown para assistentes de IA (padrão proposto em llmstxt.org).
+const llms = `# AJU Digital
+
+> Estúdio digital em Aracaju (SE) que cria sites profissionais, sistemas web sob medida, dashboards, automações com inteligência artificial (incluindo atendimento no WhatsApp) e apresentações profissionais. Atende Aracaju, todo o Brasil e o exterior, de forma remota. Fundador: Arthur Bispo.
+
+- Site: ${siteUrl}/
+- WhatsApp: ${CONTACT.whatsappDisplay}
+- E-mail: ${CONTACT.email}
+- Orçamento: gratuito e fechado, enviado depois de uma conversa rápida.
+
+## Serviços
+
+${SERVICES.map((s) => {
+  const extra = [s.priceFrom && `a partir de R$ ${s.priceFrom.toLocaleString('pt-BR')}`, s.deliveryDays && `pronto em até ${s.deliveryDays} dias`].filter(Boolean).join(', ')
+  return `- [${s.metaTitle.replace(' · AJU Digital', '')}](${siteUrl}${s.path}): ${s.metaDesc}${extra ? ` Preço e prazo: ${extra}.` : ''}`
+}).join('\n')}
+
+## Projetos entregues
+
+${PROJECTS.filter((p) => p.status === 'real').map((p) => `- ${p.title}: ${p.description}`).join('\n')}
+
+## Perguntas frequentes
+
+${HOME_FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+`
+fs.writeFileSync(path.join(dist, 'llms.txt'), llms)
 
 const today = new Date().toISOString().slice(0, 10)
 fs.writeFileSync(
@@ -124,4 +195,4 @@ ${ROUTES.map((r) => `  <url>\n    <loc>${siteUrl}${r}</loc>\n    <lastmod>${toda
 )
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
-console.log(`✓ ${ROUTES.length} páginas + 404 pré-renderizadas · robots.txt · sitemap.xml para ${siteUrl}`)
+console.log(`✓ ${ROUTES.length} páginas + 404 pré-renderizadas · robots.txt · sitemap.xml · llms.txt para ${siteUrl}`)

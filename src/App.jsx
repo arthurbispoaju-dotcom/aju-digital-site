@@ -12,6 +12,8 @@ import { IconWhatsApp } from './components/icons'
 import ServicePage from './components/ServicePage'
 import NotFound from './components/NotFound'
 import { SERVICES } from './data/services'
+import { HOME_FAQ } from './data/content'
+import Faq from './components/Faq'
 
 /** Normaliza o caminho: sempre com barra no fim (/pagina/). */
 export const normalizePath = (p = '/') => (p.endsWith('/') ? p : `${p}/`)
@@ -27,6 +29,7 @@ function Home() {
       <WhyUs />
       <Portfolio />
       <Process />
+      <Faq items={HOME_FAQ} />
       <CallToAction />
       <Contact />
     </>

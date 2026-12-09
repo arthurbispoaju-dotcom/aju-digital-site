@@ -27,12 +27,13 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": "%VITE_SITE_URL%/#empresa",
         "name": "AJU Digital",
         "url": "%VITE_SITE_URL%/",
         "image": "%VITE_SITE_URL%/og-image.jpg",
         "logo": "%VITE_SITE_URL%/icon-512.png",
         "slogan": "Transformamos ideias em experiências digitais.",
-        "description": "Criação de sites, desenvolvimento de software, automações empresariais e apresentações profissionais.",
+        "description": "Criação de sites, desenvolvimento de software sob medida, dashboards, automações com inteligência artificial (incluindo WhatsApp) e apresentações profissionais em Aracaju (SE), com atendimento remoto para todo o Brasil.",
         "areaServed": [
           { "@type": "City", "name": "Aracaju" },
           { "@type": "State", "name": "Sergipe" },
@@ -41,6 +42,34 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Aracaju", "addressRegion": "SE", "addressCountry": "BR" },
         "email": "arthurbispoaju@icloud.com",
         "telephone": "+55 79 99630-2389",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+55 79 99630-2389",
+          "email": "arthurbispoaju@icloud.com",
+          "availableLanguage": ["Portuguese", "Spanish"],
+          "areaServed": "BR"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Arthur Bispo",
+          "sameAs": [
+            "https://www.linkedin.com/in/arthurbisposalesforce/",
+            "https://github.com/arthurbispoaju-dotcom"
+          ]
+        },
+        "knowsAbout": ["Criação de sites", "Landing pages", "SEO técnico", "Desenvolvimento de software", "Dashboards", "Automação de processos", "N8N", "Make", "Salesforce", "Inteligência artificial", "Atendimento automatizado no WhatsApp", "Apresentações profissionais"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços da AJU Digital",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites em Aracaju", "url": "%VITE_SITE_URL%/criacao-de-sites-aracaju/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dashboards para empresas", "url": "%VITE_SITE_URL%/dashboards-para-empresas/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação de processos e WhatsApp", "url": "%VITE_SITE_URL%/automacao-de-processos/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desenvolvimento de software em Aracaju", "url": "%VITE_SITE_URL%/desenvolvimento-de-software-aracaju/" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apresentações profissionais", "url": "%VITE_SITE_URL%/apresentacoes-profissionais/" } }
+          ]
+        },
         "sameAs": [
           "https://www.linkedin.com/in/arthurbisposalesforce/",
           "https://github.com/arthurbispoaju-dotcom",
@@ -50,7 +79,6 @@
     </script>
   </head>
   <body>
-    <noscript>Ative o JavaScript para ver o site da AJU Digital.</noscript>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
